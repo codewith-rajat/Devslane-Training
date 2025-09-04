@@ -1,4 +1,4 @@
-import React from 'react';
+import { memo } from 'react';
 
 function Navbar() {
     return <>
@@ -10,4 +10,4 @@ function Navbar() {
     </>
 }
 
-export default Navbar
+export default memo(Navbar)

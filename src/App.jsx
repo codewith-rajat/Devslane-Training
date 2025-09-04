@@ -7,9 +7,7 @@ function App() {
   return (
     <div className='text-gray-900'>
       <Navbar />
-      <div>
-        <TaskManager />
-      </div>
+      <TaskManager />
     </div>
   )
 }
