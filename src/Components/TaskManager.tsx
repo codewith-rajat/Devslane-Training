@@ -6,7 +6,7 @@ import TaskDone from "./TaskDone";
 
 type TaskManagerProps = {}; 
 
-const TaskManager: FC<TaskManagerProps> = (props) => { 
+const TaskManager: FC<TaskManagerProps> = () => { 
     
     const savedTasksString = localStorage.getItem("todo") || JSON.stringify(sampleTasks); 
     const savedTasks = JSON.parse(savedTasksString) as Task[]; 
