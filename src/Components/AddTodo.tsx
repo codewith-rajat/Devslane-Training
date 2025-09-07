@@ -20,7 +20,7 @@ const AddTodo: FC = () => {
             </Button>}
             {!addTask && (
                 <div className='mt-4 rounded-md shadow-sm px-6 py-5 border border-gray-100 max-w-6xl'>
-                    <AddTodoInput setAddTask={setAddTask} />
+                    <AddTodoInput addTask={addTask} setAddTask={setAddTask} />
                 </div>
             )}
         </div>

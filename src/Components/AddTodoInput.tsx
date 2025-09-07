@@ -3,10 +3,11 @@ import { TaskContext } from "./TaskContext";
 import Button from "./Button";
 
 type AddTodoInputProps = {
+    addTask: boolean;
     setAddTask: (t: boolean) => void
 };
 
-const AddTodoInput: FC<AddTodoInputProps> = ({ setAddTask }) => {
+const AddTodoInput: FC<AddTodoInputProps> = ({ addTask,setAddTask }) => {
 
     const { setTodo, todo } = useContext(TaskContext)!;
     const [ task,setTask ] = useState<string>('');
@@ -26,11 +27,11 @@ const AddTodoInput: FC<AddTodoInputProps> = ({ setAddTask }) => {
         setTask('');
         const updatedTodo = [...todo,newTask];
         setTodo(updatedTodo);
-        setAddTask(false);
+        setAddTask(!addTask);
     }
 
     const handleCancel = () => {
-        setAddTask(false);
+        setAddTask(!addTask);
     }
 
     return (<>
