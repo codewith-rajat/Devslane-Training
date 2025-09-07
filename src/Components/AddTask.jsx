@@ -21,6 +21,7 @@ function AddTask({addTask,setAddTask}) {
     setTask('');
     const updatedTodo = [...todo, newTask];
     setTodo(updatedTodo);
+    setAddTask(!addTask);
   }
 
   function handleCancel() {
