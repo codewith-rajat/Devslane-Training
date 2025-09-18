@@ -1,5 +1,3 @@
-import React from "react";
-import CartPage from "./CartPage";
 import CartRow from "./CartRow"
 
 function CartList({ cartData, updateCart, localCart, setLocalCart }) {

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { getProductData } from "./api";
 import Loading from "./Loading";
 import { CiCircleRemove } from "react-icons/ci";
+import CartTotal from "./CartTotal";
 
 
 function CartRow({ cartData, updateCart,localCart,setLocalCart }) {
@@ -40,6 +41,7 @@ function CartRow({ cartData, updateCart,localCart,setLocalCart }) {
     if (loading) {
         return <Loading />
     }
+    
 
     return (
         <>
@@ -60,11 +62,15 @@ function CartRow({ cartData, updateCart,localCart,setLocalCart }) {
                                 className="w-12 border-1 border-gray-300 font-normal text-gray-700 px-2 h-8"
                                 type="number"
                                 value={localCart[item.id]}
+                                min={1}
                                 onChange={handleChange} /></div>
-                        <div className="flex flex-[1] items-center justify-center font-bold text-gray-700">${localCart[item.id] * item.price}</div>
+                        <div className="flex flex-[1] items-center justify-center font-bold text-gray-700">${(localCart[item.id] * item.price).toFixed(2)}</div>
                     </div>
                 );
             })}
+            <div className="flex justify-end">
+                <CartTotal cartData={cartData}/>
+            </div>
         </>
     )
 }

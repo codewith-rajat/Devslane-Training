@@ -61,7 +61,7 @@ function Details({onAddToCart}) {
                         <p className='mt-4 text-xl font-bold' >${product.price}</p>
                         <p className='mt-4 mr-8' >{product.description}</p>
                         <div className='mt-6' >
-                            <input type="number" value={count} onChange={handleCountChange} className='border-2 border-gray-200 w-12 p-1' />
+                            <input type="number" value={count} min={1} onChange={handleCountChange} className='border-2 border-gray-200 w-12 p-1' />
                             <button onClick={handleButtonClick} className='ml-2 bg-red-500 text-white px-12 py-2 rounded-lg' >Add to Cart</button>
                         </div>
                     </div>
